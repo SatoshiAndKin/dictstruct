@@ -30,7 +30,7 @@ concurrency:
 jobs:
   codspeed-benchmark:
     name: Run CodSpeed Benchmarks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
     steps:
@@ -51,7 +51,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install . -r requirements-codspeed.txt
 
+      - name: Validate benchmarks on the fork
+        if: github.repository_owner == 'SatoshiAndKin'
+        run: pytest -c benchmarks/pytest.ini
+
       - name: Run CodSpeed
+        if: github.repository_owner != 'SatoshiAndKin'
         uses: CodSpeedHQ/action@v4
         env:
           PYTEST_ADDOPTS: "-c benchmarks/pytest.ini"
