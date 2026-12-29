@@ -15,7 +15,7 @@ concurrency:
   
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && matrix.pyversion == '3.9' && 'ubuntu-24.04' || matrix.os }}
     env:
       POETRY_CACHE_DIR: .poetry_cache  # keep Poetry cache in-repo so it can be cached
       POETRY_VIRTUALENVS_IN_PROJECT: "true"  # create .venv in the repo for caching
