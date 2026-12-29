@@ -72,6 +72,8 @@ jobs:
       - name: Install Poetry (non-Windows)
         if: runner.os != 'Windows' && steps.cached-poetry.outputs.cache-hit != 'true'
         uses: snok/install-poetry@v1
+        with:
+          version: ${{ matrix.pyversion == '3.9' && '2.2.1' || 'latest' }}
 
       - name: Install Poetry (Windows)
         if: runner.os == 'Windows'
